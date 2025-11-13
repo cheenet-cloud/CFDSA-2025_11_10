@@ -1,0 +1,5 @@
+apliversion : v1.0
+kind: namespace
+metadata:
+  name: myns
+labels

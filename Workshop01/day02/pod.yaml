@@ -1,0 +1,24 @@
+
+
+
+apiversion : apps/v1
+kind: deployment
+metadata:
+  name: dov-deployment
+  namespace: myns
+  labels:
+    app: dov-bear
+    
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: dov-bear
+  template:
+    metadata:
+      labels:
+        app: dev
+    spec:
+      containers:
+      - name: mycontainer
+        image: myimage

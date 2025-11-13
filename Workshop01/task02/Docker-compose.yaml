@@ -1,0 +1,29 @@
+Networks:
+mynet:
+
+volumes:
+data-vol:
+
+services:
+mydb:
+image: stackupiss/northwinds-db:v1
+volumes:
+-type : volume
+  source: data-vol
+  target: /var/lib/mysql
+  enviroment :
+- MYSQL_ROOT_PASSWORD: chnangeit
+networks:
+- mynet
+
+
+myapp:
+image: stackupiss/northwinds-app:v1
+environment:
+- DB_HOST=mydb
+- DB_USER=root
+- DB_PASSWORD=chnangeit
+ports:
+- "8080:3000"
+networks:
+- mynet

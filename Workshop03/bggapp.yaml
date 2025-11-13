@@ -1,0 +1,36 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bggapp-deploy
+  labels:
+    app: bggapp
+    name: bggapp-deploy
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: bggapp
+      name: bggapp-po
+  template:
+    metadata:
+      name: bggapp-po
+      labels:
+        app: bggapp
+        name: bggapp-po
+    spec:
+      containers:
+      - name: bggapp-container
+        image: chukmunnlee/bgg-app:nov-2025
+        imagePullPolicy: always
+        env:
+        - name: BGG_DB_USER
+          value: "root"
+        - name: BGG_DB_PASSWORD
+          value: "mydbpassword"
+        - name: BGG_DB_HOST
+          value: "bggdb-svc"
+        - name: BGG_PORT
+          value: "5000"
+        ports:
+        - containerPort: 5000
